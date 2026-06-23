@@ -1,0 +1,40 @@
+{
+  "idContador": 6,
+  "preguntas": [
+    {
+      "id": 1,
+      "materia": "Historia",
+      "pregunta": "¿En qué año inició la Revolución Mexicana?",
+      "correcta": "1910",
+      "opciones": ["1910", "1821", "1857"]
+    },
+    {
+      "id": 2,
+      "materia": "Matemáticas",
+      "pregunta": "¿Cuánto es 7 x 8?",
+      "correcta": "56",
+      "opciones": ["56", "54", "64"]
+    },
+    {
+      "id": 3,
+      "materia": "Biología",
+      "pregunta": "¿Cuál es la unidad básica de la vida?",
+      "correcta": "La célula",
+      "opciones": ["La célula", "El átomo", "El tejido"]
+    },
+    {
+      "id": 4,
+      "materia": "Geografía",
+      "pregunta": "¿Cuál es el río más largo del mundo?",
+      "correcta": "El Nilo",
+      "opciones": ["El Nilo", "El Amazonas", "El Misisipi"]
+    },
+    {
+      "id": 5,
+      "materia": "Química",
+      "pregunta": "¿Cuál es el símbolo químico del oro?",
+      "correcta": "Au",
+      "opciones": ["Au", "Ag", "Or"]
+    }
+  ]
+}

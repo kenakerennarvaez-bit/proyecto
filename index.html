@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumen — Estudio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <header>
+      <div class="logo">Lumen</div>
+      <p class="lema">Tu espacio de estudio</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab activo" id="tab-flash" onclick="cambiarVista('flash')">Tarjetas</button>
+      <button class="tab" id="tab-quiz" onclick="cambiarVista('quiz')">Quiz</button>
+      <button class="tab" id="tab-nueva" onclick="cambiarVista('nueva')">Nueva</button>
+    </nav>
+
+    <!-- VISTA: FLASHCARDS -->
+    <section class="vista" id="vista-flash">
+      <div class="pizarron-info" id="flash-vacio">
+        Aún no hay tarjetas.<br>
+        <span>Ve a "Nueva" para crear la primera.</span>
+      </div>
+
+      <div class="flash-controles" id="flash-controles" style="display:none">
+        <button class="btn-nav" onclick="flashAnterior()">&#8592;</button>
+        <span class="flash-contador" id="flash-contador">1 de 1</span>
+        <button class="btn-nav" onclick="flashSiguiente()">&#8594;</button>
+      </div>
+
+      <div class="flash-stage" id="flash-stage" style="display:none">
+        <div class="flashcard" id="flashcard" onclick="voltearFlashcard()">
+          <div class="flashcard-cara flashcard-frente">
+            <span class="flash-tag" id="flash-tag-frente"></span>
+            <p id="flash-pregunta"></p>
+            <small>Toca para revelar</small>
+          </div>
+          <div class="flashcard-cara flashcard-reverso">
+            <span class="flash-tag" id="flash-tag-reverso"></span>
+            <p id="flash-respuesta"></p>
+            <small>Toca para volver</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA: QUIZ -->
+    <section class="vista oculto" id="vista-quiz">
+      <div class="pizarron-info" id="quiz-vacio">
+        Necesitas al menos 2 preguntas para iniciar el quiz.
+      </div>
+
+      <div id="quiz-inicio" style="display:none">
+        <p class="quiz-intro">Tienes <strong id="quiz-total-preguntas">0</strong> preguntas listas.</p>
+        <button class="btn-dorado btn-dorado-grande" onclick="iniciarQuiz()">Iniciar quiz</button>
+      </div>
+
+      <div id="quiz-en-curso" style="display:none">
+        <div class="quiz-barra-superior">
+          <span id="quiz-progreso">Pregunta 1 / 1</span>
+          <span class="quiz-timer" id="quiz-timer">15s</span>
+          <span id="quiz-puntos">0 pts</span>
+        </div>
+        <div class="quiz-pregunta-box">
+          <span class="flash-tag" id="quiz-tag"></span>
+          <p id="quiz-pregunta-texto"></p>
+        </div>
+        <div class="quiz-opciones" id="quiz-opciones"></div>
+      </div>
+
+      <div id="quiz-resultado" style="display:none">
+        <div class="resultado-centro">
+          <div class="resultado-icono">✦</div>
+          <h2>Quiz completado</h2>
+          <div class="quiz-resultado-num" id="quiz-resultado-num">0/0</div>
+          <p id="quiz-resultado-msg"></p>
+          <button class="btn-dorado btn-dorado-grande" onclick="iniciarQuiz()">Repetir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA: NUEVA PREGUNTA -->
+    <section class="vista oculto" id="vista-nueva">
+      <div class="campo">
+        <label>Materia</label>
+        <input type="text" id="input-materia" placeholder="Historia, Química...">
+      </div>
+      <div class="campo">
+        <label>Pregunta</label>
+        <input type="text" id="input-pregunta" placeholder="¿Cuál es la pregunta?">
+      </div>
+      <div class="campo">
+        <label>Respuesta correcta</label>
+        <input type="text" id="input-correcta" placeholder="La respuesta">
+      </div>
+      <div class="campo">
+        <label>Opción incorrecta 1</label>
+        <input type="text" id="input-mal1" placeholder="Distractor">
+      </div>
+      <div class="campo">
+        <label>Opción incorrecta 2</label>
+        <input type="text" id="input-mal2" placeholder="Distractor">
+      </div>
+
+      <button class="btn-dorado btn-dorado-grande" onclick="agregarPregunta()">Agregar tarjeta</button>
+
+      <div class="controles-archivo">
+        <button onclick="exportarJSON()">Exportar</button>
+        <label>Importar<input type="file" id="input-json" accept=".json" onchange="importarJSON(event)" style="display:none"></label>
+        <button class="btn-borrar" onclick="limpiarDatos()">Borrar todo</button>
+      </div>
+
+      <div class="lista-preguntas" id="lista-preguntas"></div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
